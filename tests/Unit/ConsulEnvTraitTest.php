@@ -56,6 +56,7 @@ final class ConsulEnvTraitTest extends TestCase
             self::assertSame('env-auth', $_ENV[$auth]);
             self::assertArrayNotHasKey($auth, $_SERVER);
         } finally {
+            $this->restoreConsulEnv();
             foreach ($orig as $name => [$proc, $env, $hasEnv, $server, $hasServer]) {
                 false === $proc ? putenv($name) : putenv("{$name}={$proc}");
                 if ($hasEnv) {
